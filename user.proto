@@ -1,0 +1,66 @@
+// 生成 Go 代码命令:
+// protoc --go_out=. --go_opt=paths=source_relative \
+//        --go-grpc_out=. --go-grpc_opt=paths=source_relative \
+//        user.proto
+
+syntax = "proto3";
+
+package proto;
+
+option go_package = "github.com/example/grpc-demo/proto";
+
+// 用户服务
+service UserService {
+  // 获取用户信息
+  rpc GetUser (GetUserRequest) returns (User);
+  // 创建用户
+  rpc CreateUser (CreateUserRequest) returns (User);
+  // 列出所有用户
+  rpc ListUsers (ListUsersRequest) returns (ListUsersResponse);
+  // 双向流式聊天
+  rpc Chat (stream ChatRequest) returns (stream ChatResponse);
+}
+
+// 获取用户请求
+message GetUserRequest {
+  int64 id = 1;
+}
+
+// 创建用户请求
+message CreateUserRequest {
+  string name = 1;
+  string email = 2;
+  int32 age = 3;
+}
+
+// 列出用户请求
+message ListUsersRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+}
+
+// 列出用户响应
+message ListUsersResponse {
+  repeated User users = 1;
+  int32 total = 2;
+}
+
+// 用户消息
+message User {
+  int64 id = 1;
+  string name = 2;
+  string email = 3;
+  int32 age = 4;
+  string created_at = 5;
+}
+
+// 聊天请求
+message ChatRequest {
+  string message = 1;
+}
+
+// 聊天响应
+message ChatResponse {
+  string message = 1;
+  string timestamp = 2;
+}
